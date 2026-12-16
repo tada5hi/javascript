@@ -110,7 +110,7 @@ export function stylisticConfig(): Linter.Config[] {
                     },
                 }],
                 '@stylistic/object-property-newline': ['error', { allowAllPropertiesOnSameLine: true }],
-                '@stylistic/exp-list-style': ['error', {
+                '@stylistic/list-style': ['error', {
                     overrides: {
                         ExportNamedDeclaration: { singleLine: { maxItems: 3 } },
                         ImportDeclaration: { singleLine: { maxItems: 3 } },
