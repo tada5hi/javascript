@@ -23,6 +23,27 @@ const classConfig = [{
     rules: { [classRuleId]: stylistic.rules![classRuleId]! },
 }];
 
+describe('import and export list style', () => {
+    it.each([
+        'import { first, second, third, fourth } from "example";',
+        'export { first, second, third, fourth } from "example";',
+    ])('wraps lists with more than three items: %s', (source) => {
+        const listRuleId = '@stylistic/list-style';
+        const listConfig = [{ plugins: stylistic.plugins, rules: { [listRuleId]: stylistic.rules![listRuleId]! } }];
+        const messages = linter.verify(source, listConfig);
+
+        expect(messages.map((message) => message.ruleId)).toContain(listRuleId);
+
+        const fixed = linter.verifyAndFix(source, listConfig);
+
+        expect(fixed.fixed).toBe(true);
+
+        expect(fixed.messages).toEqual([]);
+
+        expect(linter.verifyAndFix(fixed.output, listConfig).fixed).toBe(false);
+    });
+});
+
 describe('class property spacing', () => {
     it.each([
         ['plain', 'first = 1;', 'second = 2;'],
