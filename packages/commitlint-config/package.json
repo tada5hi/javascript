@@ -40,7 +40,8 @@
     },
     "homepage": "https://github.com/tada5hi/javascript#readme",
     "scripts": {
-        "build": "tsc --noEmit -p tsconfig.build.json && tsdown"
+        "build": "tsc --noEmit -p tsconfig.build.json && tsdown",
+        "test": "vitest run -c test/vitest.config.ts"
     },
     "publishConfig": {
         "access": "public"
@@ -49,7 +50,9 @@
         "@commitlint/config-conventional": "^21.2.4"
     },
     "devDependencies": {
-        "@commitlint/cli": "^21.2.4"
+        "@commitlint/cli": "^21.2.4",
+        "@commitlint/lint": "^21.2.4",
+        "@commitlint/load": "^21.2.4"
     },
     "peerDependencies": {
         "@commitlint/cli": "^21.2.4"
