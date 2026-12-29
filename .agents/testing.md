@@ -8,13 +8,14 @@
 - **Prerequisite**: `npm run build`. The nx `test` target declares `dependsOn: ["^build"]` because the deprecated
   wrapper packages import `@tada5hi/eslint-config` through the workspace symlink, which resolves to `dist/`.
 
-The four ESLint config packages and the custom ESLint plugin have tests. `prettier-config`, `commitlint-config`, `semantic-release` and `tsconfig`
+The four ESLint config packages, the custom ESLint plugin and `commitlint-config` have tests. `prettier-config`, `semantic-release` and `tsconfig`
 export plain configuration objects and have no `test` script.
 
 | Package | Spec files |
 |---------|-----------|
 | `eslint-config` | `index`, `javascript`, `imports`, `unicorn`, `typescript`, `vue`, `conventions`, `stylistic` |
 | `eslint-plugin` | `rules`, `conditions`, `spacing`: direct rule tests using JS/TS parsing; valid/invalid cases, path edge cases, deferred evaluation, and TypeScript property spacing |
+| `commitlint-config` | `index`: real Commitlint load and lint calls |
 | `eslint-config-typescript` | `index` |
 | `eslint-config-vue` | `index` |
 | `eslint-config-vue-typescript` | `index` |
